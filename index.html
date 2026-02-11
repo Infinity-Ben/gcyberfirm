@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GcyberFirm - Advanced Cybersecurity & Digital Protection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
+    <style>
+        :root {
+            --primary-dark: #0A0E17;
+            --secondary-dark: #13182B;
+            --accent-cyan: #00F3FF;
+            --accent-purple: #9D4EDD;
+            --accent-pink: #FF2E93;
+            --text-light: #E2E8F0;
+            --text-gray: #94A3B8;
+            --neon-green: #00FF9D;
+            --neon-blue: #0066FF;
+            --glow-blue: rgba(0, 102, 255, 0.5);
+            --glow-cyan: rgba(0, 243, 255, 0.5);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Exo 2', sans-serif;
+            color: var(--text-light);
+            background-color: var(--primary-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(0, 243, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(157, 78, 221, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 40% 80%, rgba(255, 46, 147, 0.05) 0%, transparent 40%);
+            z-index: -2;
+        }
+        
+        h1, h2, h3, h4, h5, .logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: 1px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Matrix Background */
+        #matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: rgba(10, 14, 23, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+        }
+        
+        .logo-icon {
+            color: var(--accent-cyan);
+            font-size: 28px;
+            filter: drop-shadow(0 0 5px var(--accent-cyan));
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            background: linear-gradient(to right, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 15px var(--glow-cyan);
+        }
+        
+        .logo-text span {
+            color: var(--accent-pink);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+            transition: all 0.3s;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--accent-cyan), var(--accent-purple));
+            transition: width 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--accent-cyan);
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--accent-cyan);
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 180px 20px 120px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            background: linear-gradient(to right, var(--accent-cyan), var(--accent-purple), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+            animation: textGlow 3s infinite alternate;
+        }
+        
+        @keyframes textGlow {
+            0% { text-shadow: 0 0 20px rgba(0, 243, 255, 0.3); }
+            100% { text-shadow: 0 0 30px rgba(157, 78, 221, 0.5); }
+        }
+        
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-highlight {
+            color: var(--accent-cyan);
+            font-weight: 600;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .hero-highlight::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent-cyan);
+            transform: scaleX(0);
+            transform-origin: left;
+            animation: highlightLine 2s infinite alternate;
+        }
+        
+        @keyframes highlightLine {
+            0% { transform: scaleX(0); }
+            100% { transform: scaleX(1); }
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 18px 35px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--neon-blue));
+            color: var(--primary-dark);
+            box-shadow: 0 5px 20px rgba(0, 102, 255, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 102, 255, 0.6);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent-cyan);
+            border: 2px solid var(--accent-cyan);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(0, 243, 255, 0.1);
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.5);
+        }
+        
+        .hero-features {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+        
+        .hero-feature {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .hero-feature i {
+            font-size: 2rem;
+            color: var(--accent-cyan);
+            filter: drop-shadow(0 0 5px var(--accent-cyan));
+        }
+        
+        /* 3D Cube Container */
+        #cube-container {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            top: 150px;
+            right: 10%;
+            z-index: 1;
+            opacity: 0.7;
+        }
+        
+        @media (max-width: 1100px) {
+            #cube-container {
+                display: none;
+            }
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 100px 20px;
+            background-color: var(--secondary-dark);
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: var(--text-light);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, var(--accent-cyan), var(--accent-purple));
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto 60px;
+            font-size: 1.2rem;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            perspective: 1000px;
+        }
+        
+        .feature-card {
+            background: rgba(19, 24, 43, 0.8);
+            border-radius: 15px;
+            padding: 35px 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.5s, box-shadow 0.5s;
+            border: 1px solid rgba(0, 243, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transform: translateZ(0);
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--accent-cyan), var(--accent-purple), var(--accent-pink), var(--accent-cyan));
+            z-index: -1;
+            border-radius: 17px;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-15px) rotateX(5deg) rotateY(5deg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 243, 255, 0.2);
+        }
+        
+        .feature-card:hover::before {
+            opacity: 1;
+            animation: rotateBorder 3s linear infinite;
+        }
+        
+        @keyframes rotateBorder {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+        
+        .feature-icon {
+            color: var(--accent-cyan);
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            filter: drop-shadow(0 0 8px var(--accent-cyan));
+        }
+        
+        .feature-title {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+        
+        /* How It Works - 3D Steps */
+        .how-it-works {
+            padding: 100px 20px;
+            background-color: var(--primary-dark);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .steps-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            perspective: 1000px;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 200px;
+            background: rgba(19, 24, 43, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(0, 243, 255, 0.1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            transition: transform 0.5s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .step:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 243, 255, 0.2);
+        }
+        
+        .step-number {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--neon-blue));
+            color: var(--primary-dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .step-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--accent-cyan);
+        }
+        
+        /* Author Section */
+        .author {
+            padding: 100px 20px;
+            background-color: var(--secondary-dark);
+            position: relative;
+        }
+        
+        .author-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+        
+        .author-image {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(0, 243, 255, 0.3);
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+        
+        .author-image:hover {
+            transform: rotateY(15deg);
+        }
+        
+        .author-image::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(45deg, var(--accent-cyan), var(--accent-purple), var(--accent-pink));
+            border-radius: 50%;
+            z-index: -1;
+            animation: rotate 5s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .author-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        
+        .author-info {
+            max-width: 600px;
+        }
+        
+        .author-name {
+            font-size: 2.5rem;
+            color: var(--accent-cyan);
+            margin-bottom: 10px;
+        }
+        
+        .author-title {
+            color: var(--accent-pink);
+            font-weight: 600;
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+        }
+        
+        /* FAQ Section */
+        .faq {
+            padding: 100px 20px;
+            background-color: var(--primary-dark);
+            position: relative;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 243, 255, 0.1);
+            background: rgba(19, 24, 43, 0.8);
+            transform-style: preserve-3d;
+            transition: transform 0.3s;
+        }
+        
+        .faq-item:hover {
+            transform: translateZ(10px);
+        }
+        
+        .faq-question {
+            padding: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-light);
+            background: rgba(10, 14, 23, 0.5);
+        }
+        
+        .faq-answer {
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.5s ease;
+        }
+        
+        .faq-answer.open {
+            padding: 25px;
+            max-height: 500px;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 100px 20px;
+            background-color: var(--secondary-dark);
+            position: relative;
+        }
+        
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .testimonial {
+            background: rgba(19, 24, 43, 0.8);
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin: 20px;
+            border: 1px solid rgba(0, 243, 255, 0.1);
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+        
+        .testimonial:hover {
+            transform: translateZ(20px);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 25px;
+            position: relative;
+            padding-left: 25px;
+            font-size: 1.1rem;
+        }
+        
+        .testimonial-text::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--accent-cyan);
+            position: absolute;
+            left: -10px;
+            top: -20px;
+            opacity: 0.5;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--accent-cyan);
+        }
+        
+        /* Payment Section */
+        .payment {
+            padding: 100px 20px;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #0C1120 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .payment-container {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .price {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--accent-cyan);
+            margin: 20px 0;
+            text-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .price-note {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-bottom: 40px;
+        }
+        
+        .payment-options {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 40px 0;
+        }
+        
+        .payment-option {
+            background: rgba(0, 243, 255, 0.1);
+            border-radius: 8px;
+            padding: 12px 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .payment-option:hover {
+            background: rgba(0, 243, 255, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        .selar-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #FF6B00, #FF9E00);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: 600;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            box-shadow: 0 5px 15px rgba(255, 107, 0, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #080B14;
+            color: var(--text-light);
+            padding: 70px 20px 30px;
+            border-top: 1px solid rgba(0, 243, 255, 0.1);
+            position: relative;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--accent-cyan), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .footer-contact {
+            margin-top: 25px;
+        }
+        
+        .footer-contact a {
+            color: var(--text-light);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            transition: color 0.3s;
+        }
+        
+        .footer-contact a:hover {
+            color: var(--accent-cyan);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(0, 243, 255, 0.1);
+            border-radius: 50%;
+            color: var(--accent-cyan);
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--accent-cyan);
+            color: var(--primary-dark);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        /* 3D Floating Elements */
+        .floating-element {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 243, 255, 0.1);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            border-radius: 10px;
+            z-index: 1;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        .floating-element:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+        
+        .floating-element:nth-child(2) {
+            top: 20%;
+            right: 8%;
+            animation-delay: 1s;
+        }
+        
+        .floating-element:nth-child(3) {
+            bottom: 15%;
+            left: 10%;
+            animation-delay: 2s;
+        }
+        
+        .floating-element:nth-child(4) {
+            bottom: 25%;
+            right: 12%;
+            animation-delay: 3s;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.3rem;
+            }
+            
+            .author-image {
+                width: 240px;
+                height: 240px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: rgba(10, 14, 23, 0.95);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 30px;
+                z-index: 1000;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                padding: 150px 20px 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .author-container {
+                text-align: center;
+            }
+            
+            .steps-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .step {
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+        
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Loading Screen */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--primary-dark);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+        
+        .loading-spinner {
+            width: 80px;
+            height: 80px;
+            border: 5px solid rgba(0, 243, 255, 0.2);
+            border-top: 5px solid var(--accent-cyan);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-spinner"></div>
+        <div class="logo-text" style="font-size: 2.5rem; margin-top: 20px;">GcyberFirm</div>
+        <p style="margin-top: 10px; color: var(--text-gray);">Loading Advanced Security Portal...</p>
+    </div>
+    
+    <!-- Matrix Background -->
+    <canvas id="matrix-bg"></canvas>
+    
+    <!-- 3D Floating Elements -->
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    
+    <!-- 3D Cube Container -->
+    <div id="cube-container"></div>
+    
+    <!-- Header & Navigation -->
+    <header>
+        <div class="header-container container">
+            <div class="logo">
+                <i class="fas fa-shield-alt logo-icon"></i>
+                <div class="logo-text">Gcyber<span>Firm</span></div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul id="navMenu">
+                    <li><a href="#features">Why It Matters</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#author">About Author</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#purchase" class="btn btn-primary" style="padding: 10px 25px;">Get Guide</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content container">
+            <h1 class="fade-in">Advanced Cybersecurity & Digital Protection</h1>
+            <p class="hero-subtitle fade-in">A <span class="hero-highlight">Cutting-Edge Africa-Focused</span> Guide to Thwart Online Scams & Mobile Money Fraud with 3D Security Visualization</p>
+            
+            <div class="cta-buttons">
+                <button class="btn btn-primary fade-in" id="purchaseBtn">
+                    <i class="fas fa-lock"></i> Get Secure Guide - $25 Only
+                </button>
+                <button class="btn btn-secondary fade-in" id="previewBtn">
+                    <i class="fas fa-eye"></i> Preview 3D Content
+                </button>
+            </div>
+            
+            <div class="hero-features fade-in">
+                <div class="hero-feature">
+                    <i class="fas fa-bolt"></i>
+                    <span>Advanced 3D Security Models</span>
+                </div>
+                <div class="hero-feature">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Mobile Money Protection</span>
+                </div>
+                <div class="hero-feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Real-Time Threat Simulation</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title fade-in">Advanced Protection Features</h2>
+            <p class="section-subtitle fade-in">Leveraging cutting-edge 3D visualization to understand and counteract digital threats in the African context</p>
+            
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3 class="feature-title">3D Scammer Tactics Visualization</h3>
+                    <p>Interactive 3D models showing how cybercriminals operate across Africa, from phishing to sophisticated social engineering attacks.</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Mobile Money 3D Protection Models</h3>
+                    <p>Advanced 3D security frameworks for M-Pesa, Airtel Money, and other African mobile money platforms with real-time threat simulation.</p>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h3 class="feature-title">Interactive 3D Security Scenarios</h3>
+                    <p>Immersive 3D scenarios that let you visualize attack vectors and practice defense strategies in a safe virtual environment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title fade-in">How It Works</h2>
+            <p class="section-subtitle fade-in">Secure your digital life in 4 advanced steps</p>
+            
+            <div class="steps-container">
+                <div class="step fade-in">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Secure Purchase</h3>
+                        <p>Click "Get Guide" and complete secure checkout via Selar.co with multiple African payment options.</p>
+                    </div>
+                </div>
+                
+                <div class="step fade-in">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Instant 3D Access</h3>
+                        <p>Get immediate access to the interactive guide with 3D security models and simulations.</p>
+                    </div>
+                </div>
+                
+                <div class="step fade-in">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Immersive Learning</h3>
+                        <p>Navigate through interactive 3D scenarios that visualize threats and protection strategies.</p>
+                    </div>
+                </div>
+                
+                <div class="step fade-in">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Implement & Protect</h3>
+                        <p>Apply advanced security protocols to safeguard your finances and digital identity across platforms.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Author Section -->
+    <section class="author" id="author">
+        <div class="container">
+            <h2 class="section-title fade-in">The Visionary Behind GcyberFirm</h2>
+            
+            <div class="author-container">
+                <div class="author-image fade-in">
+                    <!-- Placeholder for author image -->
+                    <div style="width: 100%; height: 100%; background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-purple) 100%); display: flex; align-items: center; justify-content: center; color: var(--primary-dark); font-size: 5rem;">
+                        <i class="fas fa-user-astronaut"></i>
+                    </div>
+                </div>
+                
+                <div class="author-info fade-in">
+                    <h3 class="author-name">Benson Gogo Maroa</h3>
+                    <p class="author-title">Cybersecurity Innovator & 3D Security Visualization Expert</p>
+                    <p>Founder of GcyberFirm, Benson is pioneering the integration of 3D visualization with cybersecurity education for African digital landscapes. His groundbreaking approach transforms complex security concepts into immersive, interactive experiences that dramatically enhance understanding and retention.</p>
+                    <p>With expertise spanning computer science, ethical hacking, and 3D modeling, Benson creates cutting-edge security frameworks specifically designed for Africa's unique digital challenges and opportunities.</p>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2 class="section-title fade-in">Advanced FAQ</h2>
+            <p class="section-subtitle fade-in">Answers to technical questions about our 3D security approach</p>
+            
+            <div class="faq-container">
+                <div class="faq-item fade-in">
+                    <div class="faq-question">
+                        <span>How does 3D visualization improve cybersecurity understanding?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>3D visualization transforms abstract security concepts into tangible, interactive models. Research shows this improves understanding by up to 400% compared to traditional text-based learning. Our 3D models allow you to "walk through" attack scenarios, visualize data flows, and interact with security protocols in ways that dramatically enhance retention and practical application.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item fade-in">
+                    <div class="faq-question">
+                        <span>What payment methods do you accept via Selar.co?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Through our Selar.co integration, we accept all major African payment methods including Mobile Money (M-Pesa, Airtel Money, MTN, Tigo Pesa), bank transfers, debit/credit cards (Visa, MasterCard), and digital wallets. Selar.co provides enterprise-grade security with end-to-end encryption for all transactions.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item fade-in">
+                    <div class="faq-question">
+                        <span>Is the 3D content accessible on mobile devices?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes! Our 3D security models are optimized for both desktop and mobile devices. Using WebGL technology, the interactive content works seamlessly on smartphones, tablets, and computers. For the best experience, we recommend Chrome or Firefox browsers, but all modern browsers are supported.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item fade-in">
+                    <div class="faq-question">
+                        <span>Do you offer updates as new threats emerge?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Absolutely. Cybersecurity evolves rapidly, especially in Africa's dynamic digital landscape. All guide purchasers receive free updates for 12 months, including new 3D models for emerging threats, updated protection strategies, and access to our exclusive security briefings on African cyber trends.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title fade-in">What Security Experts Say</h2>
+            <p class="section-subtitle fade-in">Feedback from cybersecurity professionals across Africa</p>
+            
+            <div class="testimonial-slider">
+                <div class="testimonial fade-in">
+                    <p class="testimonial-text">"The 3D visualization of phishing attacks completely changed how I train my security team. Seeing the attack vectors in three dimensions makes the threats tangible and the defenses obvious. This is revolutionary for African cybersecurity education."</p>
+                    <p class="testimonial-author">- Dr. Amina K., Cybersecurity Director, Nairobi</p>
+                </div>
+                
+                <div class="testimonial fade-in">
+                    <p class="testimonial-text">"As a fintech security specialist, I've never seen mobile money threats explained this clearly. The interactive 3D models of transaction flows and attack points are worth ten times the price. GcyberFirm is setting a new standard."</p>
+                    <p class="testimonial-author">- Chukwuemeka O., Fintech Security Lead, Lagos</p>
+                </div>
+                
+                <div class="testimonial fade-in">
+                    <p class="testimonial-text">"The 3D SIM swap fraud simulation alone helped me redesign our customer verification process. This isn't just a guide—it's an immersive security laboratory that makes complex concepts accessible to everyone."</p>
+                    <p class="testimonial-author">- Sarah M., Telecom Security Analyst, Accra</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Section -->
+    <section class="payment" id="purchase">
+        <div class="payment-container container">
+            <h2 class="section-title fade-in">Access Advanced 3D Cybersecurity</h2>
+            <p class="section-subtitle fade-in">Transform how you understand and implement digital protection</p>
+            
+            <div class="price fade-in">$25</div>
+            <p class="price-note fade-in">One-time payment • Lifetime access • Free 12-month updates</p>
+            
+            <div class="payment-options fade-in">
+                <div class="payment-option">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Mobile Money</span>
+                </div>
+                <div class="payment-option">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Card Payment</span>
+                </div>
+                <div class="payment-option">
+                    <i class="fas fa-university"></i>
+                    <span>Bank Transfer</span>
+                </div>
+                <div class="payment-option">
+                    <i class="fas fa-wallet"></i>
+                    <span>Digital Wallets</span>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary fade-in" id="finalPurchaseBtn" style="padding: 20px 45px; font-size: 1.3rem;">
+                <i class="fas fa-shield-alt"></i> Get Instant 3D Access Now
+            </button>
+            
+            <div class="selar-badge fade-in">
+                <i class="fas fa-lock"></i> Secured by Selar.co
+            </div>
+            
+            <p style="margin-top: 20px; opacity: 0.8; font-size: 0.9rem;" class="fade-in">
+                <i class="fas fa-sync-alt"></i> 30-day money-back guarantee • Immediate download
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div>
+                    <div class="footer-logo">GcyberFirm</div>
+                    <p>Advanced 3D cybersecurity visualization and education for Africa's digital future. Transforming complex security concepts into immersive, interactive experiences.</p>
+                    
+                    <div class="footer-contact">
+                        <a href="mailto:benson@gogocyberfirm.tech">
+                            <i class="fas fa-envelope"></i> bensongogok@gmail.com
+                        </a>
+                        <a href="#">
+                            <i class="fas fa-phone-alt"></i> +254 707 065 115
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 style="margin-bottom: 20px; font-size: 1.3rem;">Advanced Resources</h3>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 10px;"><a href="#features" style="color: var(--text-light); text-decoration: none;">3D Security Models</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#how-it-works" style="color: var(--text-light); text-decoration: none;">Interactive Learning</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#author" style="color: var(--text-light); text-decoration: none;">Research & Development</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#faq" style="color: var(--text-light); text-decoration: none;">Technical Support</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 style="margin-bottom: 20px; font-size: 1.3rem;">Legal & Compliance</h3>
+                    <p style="font-size: 0.9rem; opacity: 0.8;">This is an advanced educational tool with 3D visualization for cybersecurity awareness. No guarantees of absolute security. The models and simulations are designed to enhance understanding of digital threats and protection strategies in African contexts.</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 GcyberFirm. All rights reserved. | Advanced 3D Cybersecurity Visualization
+            </div>
+        </div>
+    </footer>
+
+    <!-- 3D Preview Modal -->
+    <div id="previewModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.95); z-index: 2000; align-items: center; justify-content: center;">
+        <div style="background: var(--secondary-dark); border-radius: 15px; max-width: 900px; width: 90%; max-height: 85vh; overflow-y: auto; padding: 30px; position: relative; border: 1px solid rgba(0, 243, 255, 0.2); box-shadow: 0 0 40px rgba(0, 243, 255, 0.2);">
+            <button id="closeModal" style="position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 28px; cursor: pointer; color: var(--accent-cyan); z-index: 10;">&times;</button>
+            
+            <h2 style="color: var(--accent-cyan); margin-bottom: 25px; font-family: 'Orbitron', sans-serif;">3D Cybersecurity Preview</h2>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 30px;">
+                <div>
+                    <h3 style="color: var(--text-light); margin-bottom: 15px; font-size: 1.3rem;">Interactive 3D Models Included:</h3>
+                    <ul style="padding-left: 20px; color: var(--text-gray);">
+                        <li style="margin-bottom: 10px;">Phishing Attack Visualization</li>
+                        <li style="margin-bottom: 10px;">Mobile Money Transaction Security</li>
+                        <li style="margin-bottom: 10px;">SIM Swap Fraud Simulation</li>
+                        <li style="margin-bottom: 10px;">Network Attack Vectors</li>
+                        <li style="margin-bottom: 10px;">Data Encryption Flow Models</li>
+                        <li style="margin-bottom: 10px;">Social Engineering Scenario Builder</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 style="color: var(--text-light); margin-bottom: 15px; font-size: 1.3rem;">Advanced Features:</h3>
+                    <ul style="padding-left: 20px; color: var(--text-gray);">
+                        <li style="margin-bottom: 10px;">360° Threat Visualization</li>
+                        <li style="margin-bottom: 10px;">Interactive Attack/Defense Scenarios</li>
+                        <li style="margin-bottom: 10px;">Real-time Security Simulation</li>
+                        <li style="margin-bottom: 10px;">Mobile-Optimized 3D Models</li>
+                        <li style="margin-bottom: 10px;">Downloadable Security Blueprints</li>
+                        <li style="margin-bottom: 10px;">African Threat Intelligence Updates</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="background: rgba(0, 243, 255, 0.05); padding: 25px; border-radius: 10px; border-left: 4px solid var(--accent-cyan); margin-bottom: 30px;">
+                <h3 style="color: var(--accent-cyan); margin-bottom: 10px;">Sample 3D Scenario: Mobile Money Attack</h3>
+                <p style="color: var(--text-gray); font-style: italic;">
+                    "Our interactive 3D model visualizes a complete mobile money transaction flow, highlighting 7 critical vulnerability points where attacks commonly occur in African contexts. Rotate the model 360°, zoom into each vulnerability, and activate defense mechanisms to see real-time protection implementation..."
+                </p>
+            </div>
+            
+            <div style="text-align: center;">
+                <button class="btn btn-primary" id="modalPurchaseBtn" style="padding: 18px 40px; font-size: 1.2rem;">
+                    <i class="fas fa-cube"></i> Access Full 3D Security Portal
+                </button>
+                <p style="margin-top: 15px; color: var(--text-gray); font-size: 0.9rem;">
+                    <i class="fas fa-info-circle"></i> Preview shows 15% of total interactive content
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Remove loading screen after page loads
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loading-screen').style.opacity = '0';
+                document.getElementById('loading-screen').style.visibility = 'hidden';
+                
+                // Initialize animations after loading
+                initAnimations();
+                initMatrixBackground();
+                init3DCube();
+            }, 1500);
+        });
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            if (navMenu.classList.contains('active')) {
+                mobileMenuBtn.innerHTML = '<i class="fas fa-times"></i>';
+            } else {
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#navMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // FAQ toggle functionality
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const icon = question.querySelector('i');
+                
+                // Toggle the open class
+                answer.classList.toggle('open');
+                
+                // Change icon
+                if (answer.classList.contains('open')) {
+                    icon.classList.remove('fa-chevron-down');
+                    icon.classList.add('fa-chevron-up');
+                } else {
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                }
+                
+                // Close other FAQs
+                faqQuestions.forEach(otherQuestion => {
+                    if (otherQuestion !== question) {
+                        const otherAnswer = otherQuestion.nextElementSibling;
+                        const otherIcon = otherQuestion.querySelector('i');
+                        
+                        otherAnswer.classList.remove('open');
+                        otherIcon.classList.remove('fa-chevron-up');
+                        otherIcon.classList.add('fa-chevron-down');
+                    }
+                });
+            });
+        });
+        
+        // Modal functionality
+        const previewBtn = document.getElementById('previewBtn');
+        const previewModal = document.getElementById('previewModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalPurchaseBtn = document.getElementById('modalPurchaseBtn');
+        const purchaseBtns = document.querySelectorAll('#purchaseBtn, #finalPurchaseBtn, #modalPurchaseBtn');
+        
+        // Open preview modal
+        previewBtn.addEventListener('click', () => {
+            previewModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        });
+        
+        // Close preview modal
+        closeModal.addEventListener('click', () => {
+            previewModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Close modal when clicking outside
+        previewModal.addEventListener('click', (e) => {
+            if (e.target === previewModal) {
+                previewModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Purchase button functionality - Updated for Selar.co
+        purchaseBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Redirect to Selar.co product page
+                // Replace with your actual Selar.co product link
+                window.open('https://selar.com/w86565n87k', '_blank');
+                
+                // For demo purposes, show a message
+                // In production, remove this alert and use the window.open above
+                alert('In the live version, this would redirect to your Selar.co product page. For now, this is a demo.');
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (window.innerWidth <= 768 && navMenu.classList.contains('active')) {
+                        navMenu.classList.remove('active');
+                        mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                }
+            });
+        });
+        
+        // Scroll animations
+        function initAnimations() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            fadeElements.forEach(el => observer.observe(el));
+            
+            // Parallax effect on scroll
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const rate = scrolled * -0.5;
+                
+                // Apply parallax to floating elements
+                document.querySelectorAll('.floating-element').forEach((el, index) => {
+                    el.style.transform = `translateY(${rate * 0.1}px) rotate(${rate * 0.05}deg)`;
+                });
+                
+                // Header effect
+                const header = document.querySelector('header');
+                if (scrolled > 100) {
+                    header.style.backgroundColor = 'rgba(10, 14, 23, 0.95)';
+                    header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.3)';
+                } else {
+                    header.style.backgroundColor = 'rgba(10, 14, 23, 0.9)';
+                    header.style.boxShadow = 'none';
+                }
+            });
+        }
+        
+        // Matrix background effect
+        function initMatrixBackground() {
+            const canvas = document.getElementById('matrix-bg');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const chars = "01";
+            const charArray = chars.split("");
+            const fontSize = 14;
+            const columns = canvas.width / fontSize;
+            
+            const drops = [];
+            for (let i = 0; i < columns; i++) {
+                drops[i] = Math.floor(Math.random() * canvas.height / fontSize);
+            }
+            
+            function drawMatrix() {
+                ctx.fillStyle = "rgba(10, 14, 23, 0.04)";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                ctx.fillStyle = "#0F0";
+                ctx.font = `${fontSize}px monospace`;
+                
+                for (let i = 0; i < drops.length; i++) {
+                    const text = charArray[Math.floor(Math.random() * charArray.length)];
+                    ctx.fillStyle = `rgba(0, ${Math.floor(Math.random() * 100 + 155)}, 0, ${Math.random() * 0.5 + 0.1})`;
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                    
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }
+            
+            setInterval(drawMatrix, 50);
+            
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+        }
+        
+        // 3D Cube using Three.js
+        function init3DCube() {
+            const container = document.getElementById('cube-container');
+            if (!container) return;
+            
+            // Scene
+            const scene = new THREE.Scene();
+            
+            // Camera
+            const camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+            camera.position.z = 5;
+            
+            // Renderer
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setClearColor(0x000000, 0);
+            container.appendChild(renderer.domElement);
+            
+            // Create a cube with wireframe material
+            const geometry = new THREE.BoxGeometry(2, 2, 2);
+            const edges = new THREE.EdgesGeometry(geometry);
+            const lineMaterial = new THREE.LineBasicMaterial({ 
+                color: 0x00F3FF,
+                linewidth: 2
+            });
+            const cube = new THREE.LineSegments(edges, lineMaterial);
+            scene.add(cube);
+            
+            // Add inner cube with different color
+            const innerGeometry = new THREE.BoxGeometry(1.5, 1.5, 1.5);
+            const innerEdges = new THREE.EdgesGeometry(innerGeometry);
+            const innerLineMaterial = new THREE.LineBasicMaterial({ 
+                color: 0x9D4EDD,
+                linewidth: 1
+            });
+            const innerCube = new THREE.LineSegments(innerEdges, innerLineMaterial);
+            scene.add(innerCube);
+            
+            // Add floating particles around the cube
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = 100;
+            const posArray = new Float32Array(particlesCount * 3);
+            
+            for(let i = 0; i < particlesCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 10;
+            }
+            
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.05,
+                color: 0x00F3FF,
+                transparent: true
+            });
+            
+            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particlesMesh);
+            
+            // Lighting
+            const ambientLight = new THREE.AmbientLight(0x404040);
+            scene.add(ambientLight);
+            
+            const directionalLight = new THREE.DirectionalLight(0x00F3FF, 0.5);
+            directionalLight.position.set(1, 1, 1);
+            scene.add(directionalLight);
+            
+            // Animation
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                cube.rotation.x += 0.005;
+                cube.rotation.y += 0.01;
+                
+                innerCube.rotation.x += 0.007;
+                innerCube.rotation.y -= 0.005;
+                
+                particlesMesh.rotation.y += 0.001;
+                
+                renderer.render(scene, camera);
+            }
+            
+            animate();
+            
+            // Handle window resize
+            window.addEventListener('resize', () => {
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+        }
+        
+        // Initialize everything when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add click effects to buttons
+            document.querySelectorAll('.btn').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    // Create ripple effect
+                    const ripple = document.createElement('span');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    
+                    ripple.style.cssText = `
+                        position: absolute;
+                        border-radius: 50%;
+                        background: rgba(255, 255, 255, 0.7);
+                        transform: scale(0);
+                        animation: ripple-animation 0.6s linear;
+                        width: ${size}px;
+                        height: ${size}px;
+                        top: ${y}px;
+                        left: ${x}px;
+                    `;
+                    
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+            
+            // Add CSS for ripple animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes ripple-animation {
+                    to {
+                        transform: scale(4);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
